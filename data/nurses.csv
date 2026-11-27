@@ -1,0 +1,25 @@
+nurse_id,name,skills,max_weekly_shifts,max_consecutive_days
+N01,Nurse Alice,general,5,5
+N02,Nurse Bob,"general,icu",5,5
+N03,Nurse Charlie,general,5,5
+N04,Nurse Diana,general,5,5
+N05,Nurse Ethan,general,5,5
+N06,Nurse Fiona,general,5,5
+N07,Nurse George,general,5,5
+N08,Nurse Hannah,general,5,5
+N09,Nurse Ian,"general,icu",5,5
+N10,Nurse Julia,"general,icu",5,5
+N11,Nurse Kevin,general,5,5
+N12,Nurse Laura,general,5,5
+N13,Nurse Michael,"general,icu",5,5
+N14,Nurse Nina,"general,icu",5,5
+N15,Nurse Oliver,general,5,5
+N16,Nurse Paula,general,5,5
+N17,Nurse Quinn,"general,icu",5,5
+N18,Nurse Ryan,general,5,5
+N19,Nurse Sophia,"general,icu",5,5
+N20,Nurse Thomas,general,5,5
+N21,Nurse Uma,general,5,5
+N22,Nurse Victor,general,5,5
+N23,Nurse Wendy,"general,icu",5,5
+N24,Nurse Xavier,general,5,5

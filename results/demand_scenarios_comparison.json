@@ -1,0 +1,44 @@
+[
+  {
+    "Scenario": "Low",
+    "Solver Status": "OPTIMAL",
+    "Hard Violations": 0,
+    "Coverage (%)": 100.0,
+    "Total Shifts Staffed": 108,
+    "Total Demand": 108,
+    "Jain Fairness Index": 0.8901,
+    "Workload Std Dev": 1.581,
+    "Night Std Dev": 0.799,
+    "Weekend Std Dev": 0.471,
+    "Objective Score": 214.0,
+    "Solver Time (s)": 1.317
+  },
+  {
+    "Scenario": "Normal",
+    "Solver Status": "OPTIMAL",
+    "Hard Violations": 0,
+    "Coverage (%)": 100.0,
+    "Total Shifts Staffed": 136,
+    "Total Demand": 136,
+    "Jain Fairness Index": 0.9989,
+    "Workload Std Dev": 0.2,
+    "Night Std Dev": 1.01,
+    "Weekend Std Dev": 0.576,
+    "Objective Score": 87.0,
+    "Solver Time (s)": 1.018
+  },
+  {
+    "Scenario": "High",
+    "Solver Status": "OPTIMAL",
+    "Hard Violations": 0,
+    "Coverage (%)": 100.0,
+    "Total Shifts Staffed": 178,
+    "Total Demand": 178,
+    "Jain Fairness Index": 0.9823,
+    "Workload Std Dev": 0.997,
+    "Night Std Dev": 0.52,
+    "Weekend Std Dev": 0.0,
+    "Objective Score": 188.0,
+    "Solver Time (s)": 2.694
+  }
+]

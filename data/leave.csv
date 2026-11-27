@@ -1,0 +1,5 @@
+nurse_id,start_day,end_day,reason
+N06,2,2,Annual Leave
+N13,9,9,Medical Leave
+N17,5,6,Personal Leave
+N21,11,11,Training Leave

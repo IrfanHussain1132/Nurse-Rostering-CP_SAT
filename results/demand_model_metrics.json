@@ -1,0 +1,12 @@
+{
+  "n_train_rows": 1653,
+  "n_test_rows": 414,
+  "xgboost_MAE": 0.27324045741039776,
+  "xgboost_RMSE": 0.39046048023603735,
+  "naive_lag14_MAE": 0.18357487922705315,
+  "naive_lag14_RMSE": 0.428456391278101,
+  "safety_buffer": 0.6520938873291016,
+  "coverage_without_buffer": 0.9347826086956522,
+  "coverage_with_buffer": 1.0,
+  "avg_overstaff_with_buffer": 0.8478260869565217
+}

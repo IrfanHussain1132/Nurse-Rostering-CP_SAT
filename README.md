@@ -4,7 +4,7 @@
 
 In 24/7 acute healthcare operations, clinical staffing must satisfy stringent ergonomic, legal, and operational constraints while ensuring fair distribution of unpopular shifts, accommodating fluctuating patient demand, and responding dynamically to short-notice disruptions (e.g., nurse illness, patient surges).
 
-This project implements a complete, mathematically exact, and resilient nurse rostering system powered by **Google OR-Tools CP-SAT (Constraint Programming - Satisfiability)**. The architecture features rolling-horizon planning, multi-objective fairness optimization (Jain's Fairness Index and variance minimization), scenario-based demand uncertainty management, and localized schedule repair with disruption minimization.
+This project implements a complete, mathematically exact, and resilient nurse rostering system powered by **Google OR-Tools CP-SAT (Constraint Programming - Satisfiability)**. The architecture features rolling-horizon planning, multi-objective fairness optimization (Jain's Fairness Index and variance minimization), scenario-based demand uncertainty management, localized schedule repair with disruption minimization, a **Flask REST API**, and a **React + Vite** web interface alongside a **Streamlit** dashboard.
 
 ---
 
@@ -72,7 +72,9 @@ Localized CP-SAT Repair Engine
 (Expanding margin search, disruption minimization)
            │
            ▼
-Interactive Streamlit Dashboard & Analytics (5 Tabs)
+Interactive Web Applications
+ ├── Flask REST API (`backend_api.py`) + React / Vite Frontend (`frontend/`)
+ └── Streamlit Dashboard (`app.py`, 5 Tabs)
 ```
 
 ---
@@ -184,12 +186,15 @@ When a nurse absence occurs or demand surges during execution:
 ```
 nurse_rostering_cpsat/
 ├── config.py                     # Central configuration & objective weights
-├── requirements.txt              # Production dependencies
+├── requirements.txt              # Python dependencies
 ├── README.md                     # Comprehensive technical documentation
+├── HOW_TO_RUN.txt                # Quick-start guide for Flask + React stack
+├── backend_api.py                # Flask REST API wrapping core CP-SAT modules
 ├── app.py                        # Streamlit 5-tab web dashboard
 ├── data/
 │   ├── nurses.csv                # 24 nurses with skills, max weekly, consecutive limits
 │   ├── demand.csv                # Low, Normal, High scenario demand tables
+│   ├── demand_history.csv        # Historical demand data
 │   ├── preferences.csv           # Stated nurse preferences & day-off requests
 │   └── leave.csv                 # Pre-scheduled leaves
 ├── core/
@@ -203,6 +208,14 @@ nurse_rostering_cpsat/
 │   ├── metrics.py                # Jain index, std dev, coverage, disruption
 │   ├── repair.py                 # Localized schedule repair engine
 │   └── rolling_horizon.py        # Rolling-horizon lifecycle manager
+├── frontend/                     # React + Vite + Tailwind + Recharts web UI
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── api.js                # Axios API client
+│       ├── context/AppContext.jsx
+│       ├── components/           # Sidebar, ScheduleGrid, shared UI
+│       └── pages/                # Dashboard, Roster, Fairness, Disruption, Benchmark
 ├── scenarios/
 │   ├── __init__.py
 │   ├── demand_scenarios.py       # Low, Normal, High scenario definitions
@@ -217,6 +230,7 @@ nurse_rostering_cpsat/
 │   ├── run_normal.py             # Experiment A: Baseline Normal Demand
 │   ├── run_demand_scenarios.py   # Experiments B & C: Demand Uncertainty
 │   └── run_repair_experiments.py # Experiments D, E, F: Disruption & Repair
+├── results/                      # Saved experiment metrics, schedules, and figures
 ├── tests/
 │   ├── __init__.py
 │   ├── test_constraints.py       # Tests 1-7: All hard constraints verified
@@ -233,16 +247,40 @@ nurse_rostering_cpsat/
 
 ### 1. Install Dependencies
 ```bash
+# Python core & solver dependencies
 pip install -r requirements.txt
+
+# Additional packages for the Flask REST API
+pip install flask flask-cors
+
+# Frontend dependencies (Node.js 18+)
+cd frontend
+npm install
+cd ..
 ```
 
-### 2. Run Comprehensive Unit Tests
+### 2. Launch the React + Flask Web Application (Recommended)
+Run the Flask backend and Vite dev server in two separate terminals:
+
+**Terminal 1 — Flask Backend (`http://localhost:5000`):**
+```bash
+python backend_api.py
+```
+
+**Terminal 2 — React Frontend (`http://localhost:5173`):**
+```bash
+cd frontend
+npm run dev
+```
+Open [http://localhost:5173](http://localhost:5173) in your browser. Vite proxies `/api/*` requests to Flask on port `5000`.
+
+### 3. Run Comprehensive Unit Tests
 ```bash
 pytest -v tests
 ```
-*Executes all 16 tests covering the 14 mandatory validation criteria.*
+*Executes all tests covering the mandatory validation criteria.*
 
-### 3. Run Benchmark Experiments
+### 4. Run Benchmark Experiments
 ```bash
 # Experiment A: Normal Demand Baseline
 python experiments/run_normal.py
@@ -254,11 +292,35 @@ python experiments/run_demand_scenarios.py
 python experiments/run_repair_experiments.py
 ```
 
-### 4. Launch Streamlit Web Application
+### 5. Launch Streamlit Web Application (Alternative UI)
 ```bash
 python -m streamlit run app.py
 ```
 Open [http://localhost:8501](http://localhost:8501) in your browser.
+
+---
+
+## React Web Application & REST API
+
+### Frontend Pages
+- **Dashboard (`/`)**: Scenario setup, demand matrix overview, and nurse registry.
+- **Generate Roster (`/roster`)**: Run the CP-SAT solver, inspect `OPTIMAL` status & coverage metrics, and view the interactive schedule grid.
+- **Fairness (`/fairness`)**: Jain's Fairness Index, workload, night-shift, and weekend distribution charts.
+- **Disruption (`/disruption`)**: Simulate nurse absences or demand surges and run localized CP-SAT schedule repair vs. full rebuild.
+- **Benchmark (`/benchmark`)**: Side-by-side comparison across Low, Normal, and High demand scenarios.
+
+### Flask API Endpoints (`backend_api.py`)
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/health` | Backend health check |
+| `GET` | `/api/scenarios` | List available demand scenarios |
+| `GET` | `/api/config` | Solver weights & default configuration |
+| `POST` | `/api/problem` | Load a rostering problem into the session |
+| `POST` | `/api/solve` | Run the CP-SAT solver |
+| `GET` | `/api/schedule` | Retrieve the current schedule |
+| `POST` | `/api/repair` | Apply disruption & execute localized repair |
+| `POST` | `/api/benchmark` | Run multi-scenario benchmark |
+| `GET` | `/api/nurses` | List nurses in the active session |
 
 ---
 

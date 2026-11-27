@@ -1,0 +1,13 @@
+nurse_id,day,shift,preference_type,weight
+N01,6,All,day_off,3
+N03,3,Night,undesired,2
+N05,1,Morning,preferred,2
+N07,5,Night,undesired,2
+N08,7,All,day_off,3
+N10,2,Morning,preferred,2
+N11,4,Evening,undesired,2
+N14,8,Night,undesired,3
+N15,12,All,day_off,3
+N18,10,Night,undesired,2
+N20,4,Night,preferred,2
+N22,2,Morning,undesired,2

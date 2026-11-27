@@ -1,0 +1,91 @@
+========================================================
+  NURSE ROSTERING CP-SAT SYSTEM — HOW TO RUN
+========================================================
+
+PREREQUISITES
+-------------
+  - Python 3.10+  (with pip)
+  - Node.js 18+   (with npm)
+
+
+STEP 1 — Install Python dependencies
+-------------------------------------
+Open a terminal in the project root folder:
+
+  cd C:\Users\irfan\Downloads\nurse_rostering_cpsat
+
+  pip install flask flask-cors ortools pandas numpy
+
+
+STEP 2 — Install Node.js dependencies (first time only)
+---------------------------------------------------------
+  cd frontend
+  npm install
+  cd ..
+
+
+STEP 3 — Start the Flask backend API
+--------------------------------------
+Open Terminal #1 in the project root:
+
+  cd C:\Users\irfan\Downloads\nurse_rostering_cpsat
+  python backend_api.py
+
+  ✔ Backend will run at:  http://localhost:5000
+  ✔ Health check URL:     http://localhost:5000/api/health
+
+
+STEP 4 — Start the React frontend
+-----------------------------------
+Open Terminal #2 in the frontend folder:
+
+  cd C:\Users\irfan\Downloads\nurse_rostering_cpsat\frontend
+  npm run dev
+
+  ✔ Frontend will run at: http://localhost:5173
+
+
+STEP 5 — Open the app in your browser
+---------------------------------------
+  http://localhost:5173
+
+
+========================================================
+  QUICK REFERENCE — ALL API ENDPOINTS
+========================================================
+
+  GET  /api/health          → Backend health check
+  GET  /api/scenarios       → List demand scenarios
+  GET  /api/config          → Solver weights & defaults
+  POST /api/problem         → Load a rostering problem
+  POST /api/solve           → Run CP-SAT solver
+  GET  /api/schedule        → Retrieve current schedule
+  POST /api/repair          → Apply disruption & repair
+  POST /api/benchmark       → Multi-scenario benchmark
+  GET  /api/nurses          → List nurses in session
+
+
+========================================================
+  PAGES IN THE APP
+========================================================
+
+  /               Dashboard       — Setup, demand matrix, nurse registry
+  /roster         Generate Roster — Run CP-SAT solver, view schedule grid
+  /fairness       Fairness        — Jain index, shift distribution charts
+  /disruption     Disruption      — Simulate absences/surges, repair schedule
+  /benchmark      Benchmark       — Compare Low / Normal / High scenarios
+
+
+========================================================
+  NOTES
+========================================================
+
+  • Run Terminal #1 (Flask) and Terminal #2 (Vite) at the same time.
+  • The Vite dev server proxies /api/* requests to Flask on port 5000.
+  • The original Streamlit app (app.py) is NOT modified.
+    To run the original Streamlit app separately:
+      streamlit run app.py
+  • All frontend files are inside the frontend/ directory only.
+
+
+========================================================
